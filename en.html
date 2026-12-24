@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- 這個檔案由 npm run build 產生，請改 site/page.mjs 和 site/strings.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old displays: a skill for Claude Code</title>
+<meta name="description" content="Ask for it, and Claude puts your text and data on a station flap board, a bus LED sign or a row of Nixie tubes. Chinese works too.">
+<meta property="og:title" content="Old displays: a skill for Claude Code">
+<meta property="og:description" content="Ask for it, and Claude puts your text and data on a station flap board, a bus LED sign or a row of Nixie tubes. Chinese works too.">
+<meta property="og:image" content="https://woodywoody40.github.io/old-displays/assets/cover-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://woodywoody40.github.io/old-displays/en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://woodywoody40.github.io/old-displays/"><link rel="alternate" hreflang="en" href="https://woodywoody40.github.io/old-displays/en.html">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="site/site.css">
+<script type="module" src="site/site.js"></script>
+</head>
+<body>
+<header class="hall">
+  <h1 class="sr">Old displays, a skill for Claude Code</h1>
+  <div class="hang" id="top">
+    <old-display id="board" kind="flap" cols="32" rows="8">OLD DISPLAYS FOR CLAUDE CODE
+1910  7-SEGMENT  QUEUES   DIGITS
+1955  NIXIE TUBE CLOCKS   DIGITS
+1956  SPLIT-FLAP STATIONS TEXT
+1961  FLIP-DOT   BUSES    TEXT
+1967  VFD        STEREOS  TEXT
+1968  LED        SIGNS    TEXT
+1970S E-PAPER    PRICES   PHOTOS</old-display>
+    <nav aria-label="The board lists seven kinds of display. Select a row to go there"><a href="#segment" aria-label="7-segment"></a><a href="#nixie" aria-label="Nixie tube"></a><a href="#top" aria-label="Split-flap"></a><a href="#flipdot" aria-label="Flip-dot"></a><a href="#vfd" aria-label="Vacuum fluorescent display"></a><a href="#led" aria-label="LED"></a><a href="#epaper" aria-label="E-paper"></a></nav>
+  </div>
+  <form class="desk" id="say">
+    <label for="line">Type a line and every machine shows it</label>
+    <input id="line" name="line" maxlength="60" autocomplete="off" placeholder="Mind the gap">
+    <button class="go">Send</button>
+    <button type="button" id="reset" hidden>Reset</button>
+    <button type="button" id="sound" aria-pressed="false">Sound on</button>
+    <a href="index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+  </form>
+</header>
+
+<main class="dado">
+  <section class="unit w7" id="flipdot">
+    <div class="shell steel"><old-display id="dots" kind="flipdot" cols="16" rows="3" paint>DRAW ON ME</old-display></div>
+    <div class="plate"><h2>Flip-dot</h2><p>Discs, black on one side and yellow on the other, turned by magnets. The text stays when the power goes.</p><div class="keys"><button id="wipe">Clear</button><button id="flipall">Flip all</button></div></div>
+  </section>
+
+  <section class="unit w5" id="segment">
+    <div class="shell queue">
+      <old-display id="serving" kind="segment" label="023">023</old-display>
+      <div class="slot"><div class="ticket" id="ticket" aria-live="polite"><b></b><span></span></div></div>
+      <button id="take">Take a number</button>
+    </div>
+    <div class="plate"><h2>7-segment</h2><p>Seven bars make every digit. You can read it from across a room, so queue machines use it.</p></div>
+  </section>
+
+  <section class="unit w12" id="led">
+    <div class="shell sign"><old-display id="ledsign" kind="led" cols="32" rows="1">Next stop: your web page. Type something. English, 中文, にほんご and 한글 all run.</old-display></div>
+    <div class="plate"><h2>LED sign</h2><p>Text that is too long scrolls past. Three lamp colours, and over 50,000 characters.</p><div class="keys lamps"><button data-lamp="amber" aria-pressed="true" aria-label="amber"></button><button data-lamp="red" aria-pressed="false" aria-label="red"></button><button data-lamp="green" aria-pressed="false" aria-label="green"></button></div></div>
+  </section>
+
+  <section class="unit w7" id="vfd">
+    <div class="shell stereo">
+      <old-display id="deck" kind="vfd" cols="16" rows="2">PRESS PLAY
+TIME --:--</old-display>
+      <div class="panel"><button id="play" aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14l11-7z"/><path class="s" d="M7 7h10v10H7z"/></svg></button><i></i><i></i><i></i></div>
+    </div>
+    <div class="plate"><h2>Vacuum fluorescent</h2><p>The blue-green glow of old stereos, behind a fine metal mesh.</p></div>
+  </section>
+
+  <section class="unit w5" id="nixie">
+    <div class="shell tubes"><old-display id="clock" kind="nixie">00:00:00</old-display></div>
+    <div class="plate"><h2>Nixie tube</h2><p>Ten wire digits stacked front to back. The one with power glows. Digits only.</p></div>
+  </section>
+
+  <section class="unit w5" id="epaper">
+    <div class="shell tag"><old-display id="paper" kind="epaper" cols="16" rows="5" label="E-paper"></old-display></div>
+    <div class="plate"><h2>E-paper</h2><p>Black and white only, so grey is made of dots. Your photo stays in this browser and is not uploaded.</p><div class="keys"><label class="file">Use your photo<input type="file" accept="image/*" id="photo"></label></div></div>
+  </section>
+
+  <section class="notice w7" id="pick">
+    <h2>Which one to use</h2><p>The skill picks a display by what you need to show, not by which looks coolest.</p>
+    <table><thead><tr><th scope="col">What you show</th><th scope="col">Use</th><th scope="col">Why</th></tr></thead>
+    <tbody><tr><td>Several rows that change together, like departures</td><th scope="row">Split-flap</th><td>The movement makes people look up, then it holds still to be read</td></tr><tr><td>Long sentences that change</td><th scope="row">LED</th><td>Stays put if it fits, scrolls if it does not</td></tr><tr><td>Names that rarely change</td><th scope="row">Flip-dot</th><td>It gives no light, so it is clear in daylight</td></tr><tr><td>Song titles, status, short text</td><th scope="row">Vacuum fluorescent</th><td>Clear at small sizes, at home in a dark interface</td></tr><tr><td>A single number</td><th scope="row">7-segment or Nixie</th><td>7-segment from far away, Nixie up close</td></tr><tr><td>Photos, prices, things that stay for hours</td><th scope="row">E-paper</th><td>Looks printed, and changes rarely</td></tr></tbody></table>
+  </section>
+</main>
+
+<section class="hall setup made" id="made">
+  <a href="examples/noodle.html"><img src="assets/ex-noodle.jpg" width="1100" height="700" loading="lazy" alt="A noodle shop page. The LED sign says it is open and how long is left"></a>
+  <div><h2>Made from one request</h2><p>A fresh Claude Code session with this skill got this message in Chinese and finished in about two minutes. The shop is made up.</p><blockquote>Make a page, index.html, for a small eatery called A-Hai Noodles. Open 11:00 to 20:00 every day, closed on Mondays. I want an LED sign like the ones by the door, so customers see at once whether we are open and how long is left. The folder is empty. Just build it.</blockquote><a class="more" href="examples/noodle.html">Open the page (in Chinese)</a></div>
+</section>
+
+<section class="hall setup" id="install">
+  <div><h2>Install</h2><p>Paste these two lines into Claude Code, one after the other.</p>
+    <div class="cmd"><code>/plugin marketplace add woodywoody40/old-displays</code><button data-copy="/plugin marketplace add woodywoody40/old-displays">Copy</button></div>
+    <div class="cmd"><code>/plugin install old-displays@old-displays</code><button data-copy="/plugin install old-displays@old-displays">Copy</button></div>
+  </div>
+  <div><h2>Then ask</h2>
+    <ul><li>Make a station flap board with my meetings today</li><li>Show when my shop closes on a scrolling LED sign</li><li>Build a queue screen for a clinic. Space calls the next number</li></ul>
+  </div>
+</section>
+
+<footer class="floor">
+  <p>Every display is drawn on canvas, with no image files. Dot characters are GNU Unifont, served by <a href="https://github.com/woodywoody40/hanzi-dots">hanzi-dots</a>.</p>
+  <p><a href="https://github.com/woodywoody40/old-displays">GitHub</a><a href="https://github.com/woodywoody40/old-displays/blob/main/skills/old-displays/references/evidence.md">Sources for the years and rules</a><a href="https://xn--hrrs16bo6z.com/">Woody Wu</a></p>
+</footer>
+<script type="application/json" id="t">{"board":{"cols":32,"rows":["OLD DISPLAYS FOR CLAUDE CODE","1910  7-SEGMENT  QUEUES   DIGITS","1955  NIXIE TUBE CLOCKS   DIGITS","1956  SPLIT-FLAP STATIONS TEXT","1961  FLIP-DOT   BUSES    TEXT","1967  VFD        STEREOS  TEXT","1968  LED        SIGNS    TEXT","1970S E-PAPER    PRICES   PHOTOS"]},"boardS":{"cols":16,"rows":["OLD DISPLAYS","1910  7-SEGMENT","1955  NIXIE TUBE","1956  SPLIT-FLAP","1961  FLIP-DOT","1967  VFD","1968  LED","1970S E-PAPER"]},"u":{"segment":["{n} ahead of you","Please go to the desk"],"led":"Next stop: your web page. Type something. English, 中文, にほんご and 한글 all run.","flipdot":"DRAW ON ME","vfd":["Play music","Stop",["PRESS PLAY","TIME {t}"]]},"soundOn":"Sound on","soundOff":"Sound off","copied":"Done","sample":"Mind the gap"}</script>
+</body>
+</html>

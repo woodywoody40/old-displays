@@ -1,0 +1,14 @@
+{
+  "name": "old-displays",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Seven kinds of old display hardware as one web component, and a Claude Code skill to use it",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

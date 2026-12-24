@@ -1,0 +1,89 @@
+/* 一面老車站的牆：上半白、下半綠，地板是磨石子 */
+:root { --wall: #e9ece7; --green: #a3bfae; --deep: #17463a; --ink: #17211d; --soft: #47544e; --enamel: #fbfcf9; --w: min(1240px, 100% - 48px); --gap: 24px }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 24px }
+body { background: var(--wall); color: var(--ink); font: 400 16px/1.7 "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased }
+h2 { font-weight: 900; line-height: 1.3; text-wrap: balance }
+button, input { font: inherit; color: inherit }
+button, .file { cursor: pointer }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid #0b6bff; outline-offset: 3px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+[hidden] { display: none !important }
+
+/* 大廳：翻牌板從天花板吊下來 */
+.hall { background: linear-gradient(#dfe3dd, var(--wall) 220px) }
+.hang { position: relative; width: var(--w); margin: auto; padding-top: 64px }
+.hang::before, .hang::after { content: ""; position: absolute; top: 0; height: 66px; width: 10px; background: linear-gradient(90deg, #6d746f, #b9bfba 45%, #5b625d) }
+.hang::before { left: 14% } .hang::after { right: 14% }
+#board { --pad: 1.6%; border: 1px solid #000; box-shadow: 0 26px 40px -22px #17211d99 }
+.hang nav { position: absolute; left: 1.6%; right: 1.6%; top: calc(64px + var(--first, 14%)); bottom: calc(1.6% + 4px); display: grid; grid-auto-rows: 1fr }
+.hang nav a { border-radius: 4px } .hang nav a:hover { background: #ffffff14 }
+.said nav { display: none }
+
+.desk { width: var(--w); margin: 28px auto 0; padding-bottom: 44px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.desk label { font-weight: 700; margin-right: 6px }
+.desk input { flex: 1 1 240px; min-width: 0; height: 48px; padding: 0 16px; background: var(--enamel); border: 2px solid var(--deep); border-radius: 4px; font-size: 17px }
+.desk input::placeholder { color: #6a756f }
+.desk button, .keys button, .file, .cmd button { min-height: 44px; padding: 0 18px; border: 2px solid var(--deep); border-radius: 4px; background: var(--enamel); font-weight: 700; white-space: nowrap }
+.desk button { height: 48px }
+.desk button:hover, .keys button:hover, .file:hover, .cmd button:hover { background: #dfeae2 }
+.desk .go { background: var(--deep); color: #fff } .desk .go:hover { background: #0e3329 }
+.desk a { padding: 10px 8px; font-weight: 700 }
+
+/* 綠色牆裙：機器都掛在這裡 */
+.dado { background: var(--green); border-top: 10px solid var(--deep); padding: 56px max(24px, 50% - 620px) 64px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px var(--gap) }
+.w5 { grid-column: span 5 } .w7 { grid-column: span 7 } .w12 { grid-column: span 12 }
+.unit { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 14px; min-width: 0 }
+.shell { display: grid; align-content: center; border-radius: 10px; box-shadow: 0 18px 24px -16px #17211d80 }
+.plate { background: var(--enamel); border-radius: 4px; padding: 14px 18px 16px; box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 4.5px var(--deep); display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center }
+.plate h2 { font-size: 20px; color: var(--deep) } .plate p { grid-column: 1; font-size: 15px; line-height: 1.6; color: var(--soft); text-wrap: pretty }
+.keys { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; align-items: center }
+
+.steel { background: linear-gradient(#2e3231, #1c1f1e); padding: 16px }
+.sign { background: linear-gradient(#3a3f3d, #1d201f); padding: 14px 30px; border-radius: 6px }
+.tubes { background: linear-gradient(#2a211c, #17110e); padding: 26px 28px }
+.tag { background: linear-gradient(#fdfdfb, #e6e8e2); padding: 18px; border-radius: 14px }
+.queue { background: linear-gradient(#e6e1d0, #cfc9b5); padding: 22px 26px 24px; grid-template-columns: 1fr auto; gap: 18px 22px; align-items: center }
+.queue old-display { grid-column: 1 / -1; width: min(100%, 340px); margin: auto; border: 3px solid #3b3830 }
+.slot { height: 62px; border-top: 6px solid #3b3830; overflow: hidden }
+.ticket { width: max-content; max-width: 100%; margin-left: 14px; padding: 8px 14px 10px; background: #fffef8; font-size: 14px; line-height: 1.3; translate: 0 -110%; transition: translate .5s steps(9) }
+.ticket.out { translate: 0 0 } .ticket b { font-size: 21px; margin-right: 10px; font-variant-numeric: tabular-nums }
+#take { min-height: 52px; padding: 0 20px; border: 0; border-radius: 6px; background: #b3261e; color: #fff; font-weight: 700; box-shadow: 0 4px 0 #75150f } #take:active { translate: 0 3px; box-shadow: 0 1px 0 #75150f }
+.stereo { background: repeating-linear-gradient(90deg, #ffffff10 0 1px, #0000 1px 3px), linear-gradient(#d3d6d6, #a9adae); padding: 22px; grid-template-columns: 1fr auto; gap: 22px; align-items: center }
+.stereo old-display { border: 4px solid #1a1d1d }
+.panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 0; width: 84px; justify-items: center }
+.panel i { width: 8px; height: 5px; border-radius: 3px; background: #53595a }
+#play { grid-column: 1 / -1; width: 72px; height: 72px; margin: 0 0 4px; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 30%, #f3f4f4, #b6babb); box-shadow: 0 0 0 5px #8a8f90, 0 5px 8px 4px #0004; display: grid; place-items: center }
+#play svg { width: 30px; fill: #1a1d1d } #play .s, #play[aria-pressed=true] .p { display: none } #play[aria-pressed=true] .s { display: inline }
+.lamps button { width: 44px; padding: 0; border-radius: 50%; min-height: 44px; border: 0; background: radial-gradient(circle at 50% 35%, #fff9, #fff0 45%), var(--c) } .lamps button[aria-pressed=true] { outline: 3px solid var(--deep); outline-offset: 3px }
+[data-lamp=amber] { --c: #ffab1f } [data-lamp=red] { --c: #ff3b28 } [data-lamp=green] { --c: #2fc64f }
+.file { display: inline-flex; align-items: center } .file input { position: absolute; opacity: 0; width: 1px; height: 1px } .file:focus-within { outline: 3px solid #0b6bff; outline-offset: 3px }
+
+/* 公告 */
+.notice { background: var(--enamel); border-radius: 4px; padding: 30px 32px; box-shadow: inset 0 0 0 5px var(--enamel), inset 0 0 0 7px var(--deep); grid-row: span 2 }
+.notice h2, .setup h2 { font-size: 30px; color: var(--deep) } .notice > p, .setup p { color: var(--soft) }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; line-height: 1.55 }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid #17463a40 } thead th { border-top: 0; padding-block: 4px; font-size: 14px; color: var(--soft) } tbody th { color: var(--deep); font-weight: 900; min-width: 7.2em }
+
+.setup { border-top: 10px solid var(--deep); background: var(--wall); padding: 56px max(24px, 50% - 620px) 64px; display: grid; grid-template-columns: 7fr 5fr; gap: 40px var(--gap) } .setup > * { min-width: 0 }
+.made { border-top: 10px solid var(--deep); padding-bottom: 0; align-items: center } .made + .setup { border-top: 0 } .made img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 18px 24px -16px #17211d80 } .made blockquote { margin: 18px 0; padding: 16px 18px; background: var(--enamel); box-shadow: inset 0 0 0 1.5px var(--deep); border-radius: 4px; font-size: 15px; text-wrap: pretty } .more { display: inline-block; padding: 8px 0; font-weight: 700 }
+.cmd { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 8px 8px 8px 18px; background: #17211d; color: #f4f1e8; border-radius: 4px } .cmd code { flex: 1; min-width: 0; font: 15px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere } .cmd button { color: var(--ink); border-color: var(--enamel) }
+.setup ul { list-style: none; padding: 0; margin-top: 12px } .setup li { padding: 13px 0; border-top: 1px solid #17463a40; font-weight: 700 } .setup li:first-child { border-top: 0 }
+
+.floor { background: url(terrazzo.svg) 0 0 / 260px; border-top: 14px solid #3a4540; padding: 40px max(24px, 50% - 620px) 48px }
+.floor p { width: fit-content; max-width: 100%; background: #f4f5f1; padding: 8px 14px; font-size: 15px } .floor p + p { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 22px } .floor a { padding: 6px 0 }
+
+@media (max-width: 980px) {
+  .w5, .w7 { grid-column: span 12 } .setup { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  :root { --w: calc(100% - 24px) }
+  .hang { padding-top: 34px } .hang::before, .hang::after { height: 36px } .hang nav { top: calc(34px + var(--first, 14%)) }
+  .desk { margin-top: 18px; padding-bottom: 32px } .desk label { flex: 1 0 100% } .desk input { flex-basis: calc(100% - 100px) }
+  .dado, .setup, .floor { padding-inline: 12px } .dado { padding-block: 36px 44px; row-gap: 36px }
+  .plate { grid-template-columns: 1fr } .keys { grid-column: 1; grid-row: auto; margin-top: 10px; flex-wrap: wrap }
+  .steel, .tag { padding: 10px } .sign { padding: 12px } .stereo { padding: 14px; gap: 14px } #play { width: 54px; height: 54px; margin: 0 } .panel { width: 64px } .queue { padding: 18px 16px 20px }
+  .notice { padding: 24px 20px } tbody tr { display: grid; padding: 12px 0; border-top: 1px solid #17463a40 } tbody th { order: -1; font-size: 17px } tbody th, tbody td { border: 0; padding: 0 } thead { display: none }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .ticket { transition: none } }

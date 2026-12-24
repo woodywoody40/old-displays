@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>發車時刻</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-content: center; background: #dfe3dd; font: 16px/1.6 "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; color: #17211d }
+  main { width: min(1000px, 100vw - 24px) }
+  p { margin: 14px 2px 0 }
+</style>
+<script src="displays.global.js" defer></script>
+<script type="module">
+  // 換成你的資料來源。現在是示範資料
+  const rows = [['17:04', '花蓮', '準點'], ['17:12', '台中', '準點'], ['17:30', '基隆', '晚 5 分']]
+  const cell = (s, w) => [...s].concat(Array(w).fill(' ')).slice(0, w).join('')
+  document.querySelector('#board').value = rows.map(([t, to, s]) => cell(t, 6) + cell(to, 4) + cell(s, 5)).join('\n')
+</script>
+</head>
+<body>
+<main>
+  <old-display id="board" kind="flap" cols="15" rows="3"></old-display>
+  <p>示範資料，不是真的班次。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "old-displays",
+  "description": "Old display hardware for web pages, as a Claude Code skill",
+  "owner": { "name": "吳東謙 (Woody Wu)" },
+  "plugins": [{ "name": "old-displays", "source": "./", "description": "Split-flap boards, flip-dots, LED signs, VFDs, Nixie tubes, 7-segment digits and e-paper" }]
+}

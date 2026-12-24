@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- 這個檔案由 npm run build 產生，請改 site/page.mjs 和 site/strings.mjs -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老螢幕：給 Claude Code 的顯示器 skill</title>
+<meta name="description" content="說一句話，Claude 就把文字和資料放進車站翻牌、公車 LED、輝光管這些老顯示器裡。中文也能顯示。">
+<meta property="og:title" content="老螢幕：給 Claude Code 的顯示器 skill">
+<meta property="og:description" content="說一句話，Claude 就把文字和資料放進車站翻牌、公車 LED、輝光管這些老顯示器裡。中文也能顯示。">
+<meta property="og:image" content="https://woodywoody40.github.io/old-displays/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://woodywoody40.github.io/old-displays/">
+<link rel="alternate" hreflang="zh-Hant" href="https://woodywoody40.github.io/old-displays/"><link rel="alternate" hreflang="en" href="https://woodywoody40.github.io/old-displays/en.html">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="site/site.css">
+<script type="module" src="site/site.js"></script>
+</head>
+<body>
+<header class="hall">
+  <h1 class="sr">老螢幕，給 Claude Code 的 skill</h1>
+  <div class="hang" id="top">
+    <old-display id="board" kind="flap" cols="24" rows="8">老螢幕 給CLAUDE CODE的SKILL
+1910  七段  叫號機 計算機   只有數字
+1955  輝光管 儀器 時鐘     只有數字
+1956  翻牌  車站 機場     中文可以
+1961  磁翻點 股市 公車     中文可以
+1967  螢光管 音響 錄影機    中文可以
+1968  LED 站牌 路口     中文可以
+1970S 電子紙 書 價格牌     中文照片</old-display>
+    <nav aria-label="這塊板子列出七種螢幕，點一列就過去"><a href="#segment" aria-label="七段"></a><a href="#nixie" aria-label="輝光管"></a><a href="#top" aria-label="翻牌"></a><a href="#flipdot" aria-label="磁翻點"></a><a href="#vfd" aria-label="真空螢光管"></a><a href="#led" aria-label="LED"></a><a href="#epaper" aria-label="電子紙"></a></nav>
+  </div>
+  <form class="desk" id="say">
+    <label for="line">打一句話，每台機器都會播</label>
+    <input id="line" name="line" maxlength="60" autocomplete="off" placeholder="開往春天的地下鐵">
+    <button class="go">播出去</button>
+    <button type="button" id="reset" hidden>還原</button>
+    <button type="button" id="sound" aria-pressed="false">開聲音</button>
+    <a href="en.html" lang="en" hreflang="en">English</a>
+  </form>
+</header>
+
+<main class="dado">
+  <section class="unit w7" id="flipdot">
+    <div class="shell steel"><old-display id="dots" kind="flipdot" cols="16" rows="3" paint>可以畫畫</old-display></div>
+    <div class="plate"><h2>磁翻點</h2><p>圓片一面黑、一面黃，磁鐵吸著翻。停電也會留著原來的字。</p><div class="keys"><button id="wipe">擦掉</button><button id="flipall">全部翻面</button></div></div>
+  </section>
+
+  <section class="unit w5" id="segment">
+    <div class="shell queue">
+      <old-display id="serving" kind="segment" label="023">023</old-display>
+      <div class="slot"><div class="ticket" id="ticket" aria-live="polite"><b></b><span></span></div></div>
+      <button id="take">抽號碼</button>
+    </div>
+    <div class="plate"><h2>七段</h2><p>七根燈管排成所有數字。遠遠就看得到，所以叫號機都用它。</p></div>
+  </section>
+
+  <section class="unit w12" id="led">
+    <div class="shell sign"><old-display id="ledsign" kind="led" cols="32" rows="1">下一站，你的網頁。打字試試看，中文、English、にほんご、한글都能跑。</old-display></div>
+    <div class="plate"><h2>LED 看板</h2><p>字太長就捲過去。三種燈色，超過五萬個字都有。</p><div class="keys lamps"><button data-lamp="amber" aria-pressed="true" aria-label="amber"></button><button data-lamp="red" aria-pressed="false" aria-label="red"></button><button data-lamp="green" aria-pressed="false" aria-label="green"></button></div></div>
+  </section>
+
+  <section class="unit w7" id="vfd">
+    <div class="shell stereo">
+      <old-display id="deck" kind="vfd" cols="16" rows="2">按下播放
+現在 --:--</old-display>
+      <div class="panel"><button id="play" aria-pressed="false" aria-label="放音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14l11-7z"/><path class="s" d="M7 7h10v10H7z"/></svg></button><i></i><i></i><i></i></div>
+    </div>
+    <div class="plate"><h2>真空螢光管</h2><p>老音響上的藍綠光，前面有一層細金屬網。</p></div>
+  </section>
+
+  <section class="unit w5" id="nixie">
+    <div class="shell tubes"><old-display id="clock" kind="nixie">00:00:00</old-display></div>
+    <div class="plate"><h2>輝光管</h2><p>十個金屬絲數字前後疊著，哪個通電哪個亮。只能顯示數字。</p></div>
+  </section>
+
+  <section class="unit w5" id="epaper">
+    <div class="shell tag"><old-display id="paper" kind="epaper" cols="16" rows="5" label="電子紙"></old-display></div>
+    <div class="plate"><h2>電子紙</h2><p>只有黑和白，灰色靠網點。你的照片只在這個瀏覽器裡處理，不會上傳。</p><div class="keys"><label class="file">換成你的照片<input type="file" accept="image/*" id="photo"></label></div></div>
+  </section>
+
+  <section class="notice w7" id="pick">
+    <h2>挑哪一種</h2><p>skill 會照你要放的內容選螢幕，不是看哪個比較帥。</p>
+    <table><thead><tr><th scope="col">內容</th><th scope="col">用這個</th><th scope="col">原因</th></tr></thead>
+    <tbody><tr><td>好幾列一起更新，像時刻表</td><th scope="row">翻牌</th><td>翻動時會讓人抬頭，停下來很好讀</td></tr><tr><td>會變的長句子</td><th scope="row">LED</th><td>放得下就停住，放不下就捲</td></tr><tr><td>很少變的站名、店名</td><th scope="row">磁翻點</th><td>沒有光，白天也清楚</td></tr><tr><td>曲名、狀態、小段文字</td><th scope="row">真空螢光管</th><td>字小也清楚，適合放在深色介面</td></tr><tr><td>只有一組數字</td><th scope="row">七段或輝光管</th><td>遠看用七段，近看用輝光管</td></tr><tr><td>照片、價格、長時間不變的內容</td><th scope="row">電子紙</th><td>像印刷品，換一次就停很久</td></tr></tbody></table>
+  </section>
+</main>
+
+<section class="hall setup made" id="made">
+  <a href="examples/noodle.html"><img src="assets/ex-noodle.jpg" width="1100" height="700" loading="lazy" alt="麵線店網頁：LED 看板寫著營業中和剩下的時間"></a>
+  <div><h2>一段話做出來的</h2><p>全新的 Claude Code 裝上這個 skill，只收到這段話，大約兩分鐘做完。店家是虛構的。</p><blockquote>幫我做一個小吃店的網頁 index.html，店名「阿海麵線」，每天 11:00 到 20:00，週一公休。我想要門口那種 LED 跑馬燈，讓客人一打開就知道現在有沒有開、還剩多久。資料夾是空的，直接做好就好。</blockquote><a class="more" href="examples/noodle.html">打開這一頁</a></div>
+</section>
+
+<section class="hall setup" id="install">
+  <div><h2>裝起來</h2><p>在 Claude Code 依序貼上這兩行。</p>
+    <div class="cmd"><code>/plugin marketplace add woodywoody40/old-displays</code><button data-copy="/plugin marketplace add woodywoody40/old-displays">複製</button></div>
+    <div class="cmd"><code>/plugin install old-displays@old-displays</code><button data-copy="/plugin install old-displays@old-displays">複製</button></div>
+  </div>
+  <div><h2>然後說</h2>
+    <ul><li>做一個車站翻牌，顯示今天的會議</li><li>用 LED 跑馬燈播我的店今天幾點關</li><li>幫診所做叫號畫面，按空白鍵叫下一號</li></ul>
+  </div>
+</section>
+
+<footer class="floor">
+  <p>螢幕都是用 Canvas 畫的，沒有圖檔。點陣字來自 GNU Unifont，由 <a href="https://github.com/woodywoody40/hanzi-dots">hanzi-dots</a> 提供。</p>
+  <p><a href="https://github.com/woodywoody40/old-displays">GitHub</a><a href="https://github.com/woodywoody40/old-displays/blob/main/skills/old-displays/references/evidence.md">年代和規則的出處</a><a href="https://xn--hrrs16bo6z.com/">吳東謙</a></p>
+</footer>
+<script type="application/json" id="t">{"board":{"cols":24,"rows":["老螢幕 給CLAUDE CODE的SKILL","1910  七段  叫號機 計算機   只有數字","1955  輝光管 儀器 時鐘     只有數字","1956  翻牌  車站 機場     中文可以","1961  磁翻點 股市 公車     中文可以","1967  螢光管 音響 錄影機    中文可以","1968  LED 站牌 路口     中文可以","1970S 電子紙 書 價格牌     中文照片"]},"boardS":{"cols":10,"rows":["老螢幕 SKILL","1910  七段","1955  輝光管","1956  翻牌","1961  磁翻點","1967  螢光管","1968  LED","1970S 電子紙"]},"u":{"segment":["前面還有 {n} 位","請到櫃檯"],"led":"下一站，你的網頁。打字試試看，中文、English、にほんご、한글都能跑。","flipdot":"可以畫畫","vfd":["放音樂","停",["按下播放","現在 {t}"]]},"soundOn":"開聲音","soundOff":"關聲音","copied":"好了","sample":"開往春天的地下鐵"}</script>
+</body>
+</html>

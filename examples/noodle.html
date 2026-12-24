@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/icon.svg">
+<title>阿海麵線｜每天 11:00 到 20:00，週一公休</title>
+<meta name="description" content="阿海麵線，每天 11:00 到 20:00，週一公休。打開就知道現在有沒有開。">
+<meta name="theme-color" content="#14506b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&text=%E9%98%BF%E6%B5%B7%E9%BA%B5%E7%B7%9A&display=swap">
+<style>
+  :root { --sea: #14506b; --ink: #1d2a2e; --red: #b3261b }
+  * { box-sizing: border-box }
+  body {
+    margin: 0; min-height: 100dvh; color: var(--ink);
+    font: 17px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    /* 騎樓的小白磚 */
+    background-color: #dbe3df;
+    background-image: linear-gradient(#c5d0cb 1px, transparent 1px), linear-gradient(90deg, #c5d0cb 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  main { width: min(800px, 100%); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column }
+
+  .board { background: var(--sea); color: #fff; text-align: center; padding: 26px 16px 30px }
+  h1 {
+    margin: 0; font: 900 clamp(60px, 18.5vw, 148px)/1.1 "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    letter-spacing: .04em; margin-right: -.04em; white-space: nowrap;
+  }
+
+  /* 燈箱外殼 */
+  .led { background: #25282a; padding: 12px; border-block: 2px solid #3d4245; display: grid; gap: 8px }
+
+  /* 店門口：開店時鐵捲門拉起來，打烊時放下 */
+  .front {
+    flex: 1; padding: 52px 16px 56px; display: grid; justify-items: center; align-content: start;
+    background: linear-gradient(#0003, #0000 70px), #f3cf8c;
+  }
+  .shut .front { background: linear-gradient(#0004, #0000 60px), repeating-linear-gradient(#b4bcbe 0 3px, #9fa8ab 3px 17px, #7d878a 17px 20px) }
+  .front::before {
+    content: ""; justify-self: stretch; height: 40px; margin: -52px -16px 32px;
+    background: repeating-linear-gradient(#b4bcbe 0 2px, #9fa8ab 2px 8px, #7d878a 8px 10px); border-bottom: 5px solid #5b6467;
+  }
+  .shut .front::before { visibility: hidden }
+
+  .paper { width: min(440px, 100%); background: #fffdf6; padding: 24px 24px 20px; box-shadow: 0 2px 5px #0003 }
+  .now { margin: 0 0 18px; font-size: 21px; font-weight: 700; line-height: 1.45; text-wrap: balance }
+  .now span { display: block }
+  .now #left { font-weight: 400; font-size: 18px; font-variant-numeric: tabular-nums }
+  h2 { font-size: 17px; margin: 0; padding-top: 16px; border-top: 2px solid var(--ink) }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  th, td { padding: 6px 8px; text-align: left; font-weight: 400 }
+  td { text-align: right }
+  tr + tr > * { border-top: 1px solid #ddd8c8 }
+  .off { color: var(--red) }
+  [aria-current] > * { background: var(--sea); color: #fff; font-weight: 700 }
+</style>
+</head>
+<body>
+<main id="shop">
+  <header class="board"><h1>阿海麵線</h1></header>
+
+  <div class="led">
+    <old-display id="sign" kind="led" cols="12" rows="2" color="amber,amber"></old-display>
+    <old-display id="ticker" kind="led" cols="12" rows="1" color="amber"></old-display>
+  </div>
+
+  <section class="front">
+    <div class="paper">
+      <p class="now"><span id="state" aria-live="polite">每天 11:00 到 20:00</span><span id="left">週一公休</span></p>
+      <h2>營業時間</h2>
+      <table>
+        <tbody id="week">
+          <tr data-day="1"><th scope="row">週一</th><td class="off">公休</td></tr>
+          <tr data-day="2"><th scope="row">週二</th><td>11:00 到 20:00</td></tr>
+          <tr data-day="3"><th scope="row">週三</th><td>11:00 到 20:00</td></tr>
+          <tr data-day="4"><th scope="row">週四</th><td>11:00 到 20:00</td></tr>
+          <tr data-day="5"><th scope="row">週五</th><td>11:00 到 20:00</td></tr>
+          <tr data-day="6"><th scope="row">週六</th><td>11:00 到 20:00</td></tr>
+          <tr data-day="0"><th scope="row">週日</th><td>11:00 到 20:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:20px 0 0;padding:2px 10px;background:#fffdf6;font-size:14px">示範頁，店家是虛構的。</p>
+  </section>
+</main>
+
+<script>
+  // ===== 店家設定 =====
+  // 臨時公休（颱風、過年）把日期加進來就好，例如 ['2027-02-05', '2027-02-06']
+  const EXTRA_CLOSED = []
+</script>
+
+<script type="module">
+// ===== LED 看板元件（取自 old-displays，只留 LED） =====
+const GLYPHS = 'https://cdn.jsdelivr.net/gh/woodywoody40/hanzi-dots@7d29c70/glyphs/'
+const TAU = Math.PI * 2
+const chars = (s) => [...s]
+const isWide = (c) => c.codePointAt(0) > 0x2e7f
+
+// 16×16 點陣字（GNU Unifont），逐頁下載，一頁 8 KB
+const pages = new Map(), waiting = new Map()
+async function loadGlyphs(text) {
+  const need = new Set(chars(text + ' ').map((c) => c.codePointAt(0) >> 8).filter((p) => p <= 0xff && !pages.has(p)))
+  await Promise.all([...need].map((p) => {
+    if (!waiting.has(p)) waiting.set(p, fetch(GLYPHS + p.toString(16).padStart(2, '0') + '.bin', { signal: AbortSignal.timeout?.(4000) })
+      .then(async (r) => { if (r.ok) pages.set(p, new Uint8Array(await r.arrayBuffer())) })
+      .catch(() => {}).finally(() => waiting.delete(p)))
+    return waiting.get(p)
+  }))
+}
+
+let rasterCtx
+/** 沒有網路時，用系統字型畫成 16 點高 */
+function rasterGlyph(char) {
+  const width = isWide(char) ? 16 : 8
+  rasterCtx ??= Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true })
+  const c = rasterCtx
+  c.clearRect(0, 0, 16, 16); c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'
+  c.font = `${width === 16 ? 16 : 13}px sans-serif`; c.fillText(char, width / 2, 8.5)
+  const px = c.getImageData(0, 0, 16, 16).data
+  return { width, rows: Array.from({ length: 16 }, (_, y) => { let bits = 0; for (let x = 0; x < width; x++) if (px[(y * 16 + x) * 4 + 3] > 110) bits |= 0x8000 >> x; return bits }) }
+}
+function glyph(char) {
+  const cp = char.codePointAt(0), i = cp & 255, buf = cp <= 0xffff ? pages.get(cp >> 8) : null
+  if (!buf || !((buf[i >> 3] >> (i & 7)) & 1)) return char === ' ' ? { width: 8, rows: Array(16).fill(0) } : rasterGlyph(char)
+  const wide = (buf[32 + (i >> 3)] >> (i & 7)) & 1, at = 64 + i * 32
+  return { width: wide ? 16 : 8, rows: Array.from({ length: 16 }, (_, r) => (buf[at + r * 2] << 8) | buf[at + r * 2 + 1]) }
+}
+const lineDots = (line) => chars(line).reduce((n, c) => n + (isWide(c) ? 16 : 8), 0)
+
+/** 文字 → 點。放得下就置中，放不下就從 dx 開始 */
+function bitmap(text, w, h, dx = 0) {
+  const on = new Uint8Array(w * h)
+  text.split('\n').forEach((line, row) => {
+    const width = lineDots(line)
+    let x = dx + (width > w ? 0 : (w - width) >> 1)
+    for (const c of line) {
+      const g = glyph(c)
+      if (x + g.width > 0 && x < w) g.rows.forEach((bits, y) => {
+        const Y = row * 16 + y
+        if (Y < h) for (let i = 0; i < g.width; i++) if (bits & (0x8000 >> i) && x + i >= 0 && x + i < w) on[Y * w + x + i] = 1
+      })
+      x += g.width
+    }
+  })
+  return on
+}
+
+const offscreen = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.ceil(w)), height: Math.max(1, Math.ceil(h)) })
+const LAMPS = { amber: ['#ffb02e', '#ffe9b8'], red: ['#ff3b28', '#ffc9ba'], green: ['#4ee56a', '#dcffd9'] }
+const STEP = 34, HALO = 1.7, R = 0.36 // 每秒走幾點、光暈、燈珠半徑
+
+/** 發光的點先畫好一張，之後重複貼 */
+function glowDot(s, [tint, core]) {
+  const size = s * HALO * 2, c = offscreen(size, size), x = c.getContext('2d'), m = c.width / 2, r = s * R
+  const g = x.createRadialGradient(m, m, r * 0.5, m, m, s * HALO)
+  g.addColorStop(0, tint); g.addColorStop(1, 'transparent')
+  x.globalAlpha = 0.34; x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1
+  const f = x.createRadialGradient(m, m, 0, m, m, r * 1.15)
+  f.addColorStop(0, core); f.addColorStop(0.55, tint); f.addColorStop(1, tint)
+  x.fillStyle = f; x.beginPath(); x.arc(m, m, r, 0, TAU); x.fill()
+  return c
+}
+
+const live = new Set()
+let ticking = false
+function frame(now) {
+  for (const d of live) if (!d.visible || !d.step(now)) live.delete(d)
+  ticking = live.size > 0
+  if (ticking) requestAnimationFrame(frame)
+}
+
+customElements.define('old-display', class extends HTMLElement {
+  static observedAttributes = ['value', 'cols', 'rows', 'color']
+  connectedCallback() {
+    if (!this.canvas) {
+      const root = this.attachShadow({ mode: 'open' })
+      root.innerHTML = '<style>:host{display:block;contain:layout paint;background:#0a0908;border-radius:4px}canvas{display:block;width:100%}</style><canvas aria-hidden="true"></canvas>'
+      this.canvas = root.querySelector('canvas'); this.x = this.canvas.getContext('2d')
+      this.calm = matchMedia('(prefers-reduced-motion: reduce)')
+      this.box = new ResizeObserver(() => this.size())
+      this.eye = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (e.isIntersecting) this.wake() }, { rootMargin: '80px' })
+    }
+    this.setAttribute('role', 'img')
+    this.box.observe(this); this.eye.observe(this)
+    this.size(); this.show()
+  }
+  disconnectedCallback() { this.box.disconnect(); this.eye.disconnect(); live.delete(this) }
+  attributeChangedCallback(name, was, is) { if (this.canvas && was !== is) { if (name !== 'value') this.size(); this.show() } }
+  size() {
+    const wide = this.clientWidth
+    if (wide <= 0) return
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = this.W = +this.getAttribute('cols') * 8, H = this.H = +this.getAttribute('rows') * 16
+    const s = this.u = (wide * dpr) / (W + 2)
+    this.canvas.width = Math.round(wide * dpr); this.canvas.height = Math.round(s * (H + 2))
+    this.lit = this.getAttribute('color').split(',').map((c) => glowDot(s, LAMPS[c]))
+    this.back = offscreen(W * s, H * s)
+    const x = this.back.getContext('2d'); x.fillStyle = '#221d18'
+    for (let y = 0; y < H; y++) for (let c = 0; c < W; c++) { x.beginPath(); x.arc((c + 0.5) * s, (y + 0.5) * s, s * R, 0, TAU); x.fill() }
+    this.dirty = true
+    this.rolls = this.run > W && !this.calm.matches
+    this.wake()
+  }
+  async show() {
+    const text = this.getAttribute('value') ?? '', turn = (this.turn = (this.turn ?? 0) + 1)
+    this.setAttribute('aria-label', text.replace(/\n/g, ' '))
+    await loadGlyphs(text)
+    if (turn !== this.turn || !this.isConnected) return
+    this.text = text; this.from = performance.now()
+    this.run = Math.max(...text.split('\n').map(lineDots))
+    this.rolls = this.run > this.W && !this.calm.matches
+    this.dirty = true; this.wake()
+  }
+  wake() { live.add(this); if (!ticking) { ticking = true; requestAnimationFrame(frame) } }
+  step(now) {
+    if (!this.u) return false
+    let dx = 0
+    if (this.rolls) { // 一次走一整點，不會走半點
+      const t = Math.max(0, now - this.from - 900) / 1000
+      dx = -(Math.floor(t * STEP) % (this.run + this.W)); if (dx < -this.run) dx += this.run + this.W
+    }
+    if (dx !== this.shift || this.dirty) {
+      this.shift = dx; this.dirty = false
+      this.paint(bitmap(this.text ?? '', this.W, this.H, dx))
+    }
+    return this.rolls
+  }
+  paint(on) {
+    const { x, W, u: s, lit } = this, o = s - (lit[0].width - s) / 2
+    x.clearRect(0, 0, this.canvas.width, this.canvas.height); x.drawImage(this.back, s, s)
+    x.globalCompositeOperation = 'lighter'
+    for (let i = 0; i < on.length; i++) if (on[i]) { const row = i / W | 0; x.drawImage(lit[(row >> 4) % lit.length], (i % W) * s + o, row * s + o) }
+    x.globalCompositeOperation = 'source-over'
+  }
+})
+
+// ===== 有沒有開、還剩多久 =====
+const OPEN = 11 * 60, CLOSE = 20 * 60, DAY = 864e5
+const SOON = 30 // 剩幾分鐘開始顯示「快打烊」
+const $ = (id) => document.getElementById(id)
+
+// 一律用台灣時間（UTC+8），客人的手機在哪個時區都一樣
+const taipei = () => new Date(Date.now() + 8 * 36e5)
+const iso = (d) => d.toISOString().slice(0, 10)
+const isOff = (d) => d.getUTCDay() === 1 || EXTRA_CLOSED.includes(iso(d))
+const plus = (d, n) => new Date(d.getTime() + n * DAY)
+
+function status(now) {
+  const mins = now.getUTCHours() * 60 + now.getUTCMinutes(), off = isOff(now)
+  if (!off && mins >= OPEN && mins < CLOSE) return { kind: CLOSE - mins <= SOON ? 'soon' : 'open', left: CLOSE - mins }
+  if (!off && mins < OPEN) return { kind: 'before', left: OPEN - mins }
+  let n = 1
+  while (isOff(plus(now, n)) && n < 366) n++
+  const d = plus(now, n)
+  const day = n === 1 ? '明天' : n < 7 ? '週' + '日一二三四五六'[d.getUTCDay()] : `${d.getUTCMonth() + 1}/${d.getUTCDate()}`
+  return { kind: off ? 'off' : 'after', left: n * 1440 + OPEN - mins, day, ledDay: n < 7 ? `${day}11:00開` : `${day} 開門` }
+}
+
+// 燈箱一行最多 12 格（一個中文字 2 格）
+const ledTime = (m) => m < 60 ? `${m}分` : `${m / 60 | 0}小時` + (m % 60 ? String(m % 60).padStart(2, '0') + '分' : '')
+const longTime = (m) => [[m / 1440 | 0, '天'], [(m % 1440) / 60 | 0, '小時'], [m % 60, '分鐘']].filter(([n]) => n).map(([n, u]) => `${n} ${u}`).join(' ')
+
+const VIEW = {
+  open:   (s) => ({ led: `營業中\n剩${ledTime(s.left)}`, color: 'green,amber', say: '現在營業中', left: `還有 ${longTime(s.left)}打烊`, run: '歡迎光臨　今天賣到20:00　週一公休' }),
+  soon:   (s) => ({ led: `快打烊了\n剩${ledTime(s.left)}`, color: 'amber,red', say: '還有開，快打烊了', left: `還有 ${longTime(s.left)}打烊`, run: '要吃要快　今天賣到20:00　週一公休' }),
+  before: (s) => ({ led: `還沒開門\n再${ledTime(s.left)}`, color: 'red,amber', say: '還沒開門，今天 11:00 開', left: `再 ${longTime(s.left)}開門`, run: '今天11:00開門　賣到20:00　週一公休' }),
+  after:  (s) => ({ led: `休息中\n${s.ledDay}`, color: 'red,amber', say: `今天打烊了，${s.day} 11:00 開`, left: `再 ${longTime(s.left)}開門`, run: `今天打烊了　${s.day} 11:00開門  週一公休` }),
+  off:    (s) => ({ led: `今天公休\n${s.ledDay}`, color: 'red,amber', say: `今天公休，${s.day} 11:00 開`, left: `再 ${longTime(s.left)}開門`, run: `今天公休　${s.day} 11:00開門  每天11:00到20:00` }),
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const setText = (el, t) => { if (el.textContent !== t) el.textContent = t }
+const setAttr = (el, k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v) } // 沒變就不動，跑馬燈才不會從頭跑
+
+function render() {
+  const now = taipei(), s = status(now), v = VIEW[s.kind](s)
+  setAttr($('sign'), 'value', v.led); setAttr($('sign'), 'color', v.color)
+  setAttr($('ticker'), 'value', calm.matches ? '週一公休' : v.run)
+  setText($('state'), v.say); setText($('left'), v.left)
+  $('shop').classList.toggle('shut', !['open', 'soon'].includes(s.kind))
+  for (const tr of $('week').rows) {
+    const today = +tr.dataset.day === now.getUTCDay()
+    if (today) tr.setAttribute('aria-current', 'date'); else tr.removeAttribute('aria-current')
+    if (today && EXTRA_CLOSED.includes(iso(now))) setText(tr.cells[1], '今天公休')
+  }
+}
+
+const wide = matchMedia('(min-width: 641px)')
+const size = () => setAttr($('ticker'), 'cols', wide.matches ? '24' : '12')
+wide.addEventListener('change', size); size()
+calm.addEventListener('change', render)
+// 手機切回這個分頁時馬上對時
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render() })
+const tick = () => { render(); setTimeout(tick, 1000 - Date.now() % 1000 + 5) }
+tick()
+</script>
+</body>
+</html>
